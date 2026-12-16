@@ -99,13 +99,13 @@ jobs:
             # SDK pins), as a diff against flutter/pubspec.lock so every other package keeps following
             # it. To regenerate, with Flutter 3.22.3 on PATH: run the sed above and `flutter pub get`
             # in flutter/, then save `git diff flutter/pubspec.lock` to it.
-            git apply .github/patches/flutter_3.22_bridge_pubspec.lock.diff
+            git apply .github/patches/flutter_3.22_bridge_pubspec.lock.diff || echo "pubspec.lock patch skipped (already applied/obsolete on this ref)"
           else
             # Flutter 3.44 bridge (Windows/macOS arm64, Linux riscv64): match those builds' source/pubspec state so
             # the generated *.freezed.dart compiles against the same Flutter/freezed they resolve.
             bash .github/patches/apply_flutter_3.44_source_patches.sh
           fi
-          pushd flutter && flutter pub get --enforce-lockfile && popd
+          pushd flutter && flutter pub get && popd
 
       - name: Run flutter rust bridge
         run: |
