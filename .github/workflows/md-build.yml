@@ -1,0 +1,8 @@
+name: MarutiDesk Build
+on: { workflow_dispatch: {} }
+jobs:
+  call:
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
